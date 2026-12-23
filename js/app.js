@@ -214,8 +214,7 @@ function updateMini() {
   $('miniTitle').textContent = t.title;
   $('miniSub').textContent = t.album || '';
   const playing = !p.audio.paused;
-  $('miniPlay').querySelector('.i-play').hidden = playing;
-  $('miniPlay').querySelector('.i-pause').hidden = !playing;
+  $('miniPlay').classList.toggle('is-playing', playing);
   updateTimes();
 }
 
@@ -236,8 +235,7 @@ function updateTimes() {
 function updateNowPlaying() {
   const p = S.player, t = p.current;
   const playing = !p.audio.paused;
-  $('playBtn').querySelector('.i-play').hidden = playing;
-  $('playBtn').querySelector('.i-pause').hidden = !playing;
+  $('playBtn').classList.toggle('is-playing', playing);
   $('shuffleBtn').classList.toggle('on', p.shuffle);
   $('repeatBtn').classList.toggle('on', p.repeat !== 'off');
   $('repeatBadge').hidden = p.repeat !== 'one';
