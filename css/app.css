@@ -201,3 +201,13 @@ main{padding:0 0 24px;flex:1}
 .about a{color:var(--accent);text-decoration:none}
 .list-plain{padding:0 8px}
 .lyrics{white-space:pre-wrap;font-size:14px;line-height:1.75;padding:14px 18px 40px;color:#e9e9ee}
+
+/* play/pause icon state (SVG elements ignore the hidden attribute) */
+.play-btn .i-pause,.mini-play .i-pause{display:none}
+.play-btn.is-playing .i-play,.mini-play.is-playing .i-play{display:none}
+.play-btn.is-playing .i-pause,.mini-play.is-playing .i-pause{display:block}
+@media(min-width:700px){
+  .np-art-wrap{max-width:420px;margin:0 auto;width:100%}
+  .np-meta{max-width:560px;margin:0 auto;width:100%}
+  #view{max-width:900px;margin:0 auto;width:100%}
+}
