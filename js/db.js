@@ -39,6 +39,15 @@ export async function idbSet(store, key, val) {
   });
 }
 
+export async function idbPut(store, val) {
+  const s = await tx(store, 'readwrite');
+  return new Promise((res, rej) => {
+    const r = s.put(val);
+    r.onsuccess = () => res(true);
+    r.onerror = () => rej(r.error);
+  });
+}
+
 export async function idbDel(store, key) {
   const s = await tx(store, 'readwrite');
   return new Promise((res, rej) => {
