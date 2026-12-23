@@ -1,4 +1,4 @@
-import { idbGet, idbSet, idbDel, idbAll } from './db.js';
+import { idbGet, idbPut, idbDel, idbAll } from './db.js';
 
 const listeners = new Set();
 export function onDownloads(fn) { listeners.add(fn); return () => listeners.delete(fn); }
@@ -40,7 +40,11 @@ export async function downloadTrack(track) {
       if (done) break;
       chunks.push(value);
       got += value.length;
-      if (total) { progress.set(track.id, Math.min(0.99, got / total)); emit(); }
+      if (total) {
+        const p = Math.min(0.99, got / total);
+        const prev = progress.get(track.id) || 0;
+        if (p - prev > 0.05) { progress.set(track.id, p); emit(); }
+      }
     }
     blob = new Blob(chunks, { type: 'audio/mpeg' });
   } else {
@@ -58,7 +62,7 @@ export async function downloadTrack(track) {
     savedAt: Date.now(),
     blob
   };
-  await idbSet('downloads', track.id, rec);
+  await idbPut('downloads', rec);
   progress.delete(track.id);
   emit();
   return rec;
