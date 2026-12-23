@@ -1,4 +1,4 @@
-import { S, h, albumCard, trackRow, playList, go, trackById, albumById, tracksOfAlbum, visibleAlbums, toast, modal, showLyrics } from './ui.js';
+import { S, h, albumCard, trackRow, playList, go, trackById, albumById, tracksOfAlbum, visibleAlbums, toast, modal, showLyrics, render } from './ui.js';
 import { fmtTime, searchCatalogue } from './api.js';
 import { playlists, favs, recent, prefs } from './store.js';
 
