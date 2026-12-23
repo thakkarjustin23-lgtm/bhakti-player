@@ -1,4 +1,4 @@
-const VER = 'bhakti-v1';
+const VER = 'bhakti-v2';
 const SHELL = [
   './', 'index.html', 'css/app.css', 'js/app.js', 'js/ui.js', 'js/views.js',
   'js/api.js', 'js/db.js', 'js/player.js', 'js/downloads.js', 'js/store.js',
@@ -21,7 +21,7 @@ self.addEventListener('fetch', e => {
   // app shell: network first, fall back to cache
   if (url.origin === location.origin) {
     e.respondWith(
-      fetch(req).then(res => {
+      fetch(req, { cache: 'no-cache' }).then(res => {
         const copy = res.clone();
         caches.open(VER).then(c => c.put(req, copy)).catch(() => {});
         return res;
