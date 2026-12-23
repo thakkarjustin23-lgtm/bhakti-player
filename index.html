@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
+<meta name="theme-color" content="#0a0a0f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="description" content="A personal player for bhakti pads and satsang audio.">
+<title>Bhakti Player</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div class="tb-left">
+      <button class="icon-btn" id="backBtn" aria-label="Back" hidden>
+        <svg viewBox="0 0 24 24"><path d="M15.5 3.5 7 12l8.5 8.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <h1 id="tbTitle">Bhakti Player</h1>
+    </div>
+    <div class="tb-right">
+      <button class="icon-btn" id="syncBtn" aria-label="Sync catalogue">
+        <svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.3-4.9M4 13a8 8 0 0 0 14.3 4.9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M20 4v4.5h-4.5M4 20v-4.5h4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="view" tabindex="-1"></main>
+
+  <div id="mini" hidden>
+    <div class="mini-progress"><div id="miniBar"></div></div>
+    <button class="mini-body" id="miniOpen">
+      <img id="miniArt" alt="" loading="lazy">
+      <span class="mini-text"><span id="miniTitle"></span><span id="miniSub"></span></span>
+    </button>
+    <button class="icon-btn mini-play" id="miniPlay" aria-label="Play or pause">
+      <svg class="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>
+      <svg class="i-pause" viewBox="0 0 24 24" hidden><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/></svg>
+    </button>
+    <button class="icon-btn mini-next" id="miniNext" aria-label="Next">
+      <svg viewBox="0 0 24 24"><path d="M6 5.5v13l9-6.5z" fill="currentColor"/><path d="M17 5h2v14h-2z" fill="currentColor"/></svg>
+    </button>
+  </div>
+
+  <nav id="tabbar">
+    <button data-tab="home" class="tab active">
+      <svg viewBox="0 0 24 24"><path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg>
+      <span>Home</span>
+    </button>
+    <button data-tab="search" class="tab">
+      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="m16 16 4 4" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+      <span>Search</span>
+    </button>
+    <button data-tab="library" class="tab">
+      <svg viewBox="0 0 24 24"><path d="M5 4v16M9.5 4v16" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><path d="M14 4.6v10.2a3 3 0 1 0 2.2 2.9V7.3l3.3-1V4z" fill="currentColor"/></svg>
+      <span>Library</span>
+    </button>
+  </nav>
+</div>
+
+<section id="player" class="sheet" aria-label="Now playing">
+  <div class="sheet-head">
+    <button class="icon-btn" id="closePlayer" aria-label="Close">
+      <svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <span class="sheet-eyebrow">Now playing</span>
+    <button class="icon-btn" id="queueBtn" aria-label="Queue">
+      <svg viewBox="0 0 24 24"><path d="M4 7h11M4 12h11M4 17h7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M18 7v10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+  <div class="np-art-wrap"><img id="npArt" alt=""></div>
+  <div class="np-meta">
+    <div class="np-title-row">
+      <div>
+        <h2 id="npTitle">Nothing playing</h2>
+        <p id="npSub"></p>
+      </div>
+      <button class="icon-btn" id="npFav" aria-label="Favourite">
+        <svg viewBox="0 0 24 24"><path d="M12 20.3 4.6 13A4.6 4.6 0 0 1 12 6.4 4.6 4.6 0 0 1 19.4 13z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+    <div class="seek">
+      <input id="seek" type="range" min="0" max="1000" value="0" step="1" aria-label="Seek">
+      <div class="seek-times"><span id="curTime">0:00</span><span id="durTime">0:00</span></div>
+    </div>
+    <div class="controls">
+      <button class="icon-btn" id="shuffleBtn" aria-label="Shuffle">
+        <svg viewBox="0 0 24 24"><path d="M4 7h4l8 10h4M4 17h4l2.5-3.1M14 8.4 16 6h4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="m17.5 3.5 2.5 2.5-2.5 2.5M17.5 15l2.5 2.5-2.5 2.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <button class="icon-btn big" id="prevBtn" aria-label="Previous">
+        <svg viewBox="0 0 24 24"><path d="M18 5.5v13L8 12z" fill="currentColor"/><path d="M6 5h2v14H6z" fill="currentColor"/></svg>
+      </button>
+      <button class="play-btn" id="playBtn" aria-label="Play or pause">
+        <svg class="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>
+        <svg class="i-pause" viewBox="0 0 24 24" hidden><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/></svg>
+        <span class="spinner" hidden></span>
+      </button>
+      <button class="icon-btn big" id="nextBtn" aria-label="Next">
+        <svg viewBox="0 0 24 24"><path d="M6 5.5v13l10-6.5z" fill="currentColor"/><path d="M16 5h2v14h-2z" fill="currentColor"/></svg>
+      </button>
+      <button class="icon-btn" id="repeatBtn" aria-label="Repeat">
+        <svg viewBox="0 0 24 24"><path d="M6 8h11a3 3 0 0 1 3 3M18 16H7a3 3 0 0 1-3-3" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><path d="m15 5 3 3-3 3M9 19l-3-3 3-3" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="badge" id="repeatBadge" hidden>1</span>
+      </button>
+    </div>
+    <div class="np-actions">
+      <button class="pill" id="npDownload">
+        <svg viewBox="0 0 24 24"><path d="M12 4v10m0 0 4-4m-4 4-4-4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 18h14" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+        <span id="npDownloadLabel">Download</span>
+      </button>
+      <button class="pill" id="npLyrics" hidden>Lyrics</button>
+      <button class="pill" id="npAdd">Add to playlist</button>
+      <button class="pill" id="npSleep">Sleep timer</button>
+    </div>
+  </div>
+</section>
+
+<section id="queueSheet" class="sheet sub">
+  <div class="sheet-head">
+    <button class="icon-btn" id="closeQueue" aria-label="Close">
+      <svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <span class="sheet-eyebrow">Queue</span>
+    <span style="width:40px"></span>
+  </div>
+  <div id="queueList" class="queue-list"></div>
+</section>
+
+<div id="modal" class="modal" hidden>
+  <div class="modal-card">
+    <h3 id="modalTitle"></h3>
+    <div id="modalBody"></div>
+    <div class="modal-actions">
+      <button class="btn ghost" id="modalCancel">Cancel</button>
+      <button class="btn" id="modalOk">OK</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" role="status" aria-live="polite"></div>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
