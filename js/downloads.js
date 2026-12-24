@@ -25,9 +25,10 @@ export async function removeDownload(id) {
 }
 
 export async function downloadTrack(track) {
-  if (!track?.stream) throw new Error('No audio source');
+  const src = track?.download || track?.stream;
+  if (!src) throw new Error('No audio source');
   if (await isDownloaded(track.id)) return await getDownload(track.id);
-  const res = await fetch(track.stream, { mode: 'cors' });
+  const res = await fetch(src, { mode: 'cors' });
   if (!res.ok) throw new Error('Download failed (' + res.status + ')');
   const total = Number(res.headers.get('content-length') || 0);
   let blob;
@@ -58,6 +59,7 @@ export async function downloadTrack(track) {
     art: track.art,
     duration: track.duration,
     stream: track.stream,
+    download: track.download || '',
     size: blob.size,
     savedAt: Date.now(),
     blob
