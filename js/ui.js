@@ -141,7 +141,7 @@ export function trackRow(track, opts = {}) {
     track.art ? h('button', { class: 'r-art', onclick: start }, h('img', { src: track.art, alt: '', loading: 'lazy' })) : null,
     h('button', { class: 'r-txt', onclick: start },
       h('div', { class: 't' }, track.title, isDl ? h('span', { class: 'dl-badge', text: 'OFFLINE' }) : null),
-      h('div', { class: 's', text: track.album || track.lang || '' })
+      h('div', { class: 's', text: (opts.context && track.album === opts.context) ? (track.lang || '') : (track.album || track.lang || '') })
     ),
     h('div', { class: 'r-d', text: fmtTime(track.duration) }),
     h('button', { class: 'r-more', html: ICON.more, onclick: e => { e.stopPropagation(); trackMenu(track); } })
