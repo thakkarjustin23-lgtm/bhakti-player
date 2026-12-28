@@ -1,6 +1,6 @@
 import { Player } from './player.js';
 import { fmtTime, fetchCatalogue, loadCachedCatalogue } from './api.js';
-import { S, h, toast, modal, trackById, render as rerender } from './ui.js';
+import { S, h, toast, modal, trackById, render as rerender, setBackdrop } from './ui.js';
 import { renderView } from './views.js';
 import { favs, recent, prefs } from './store.js';
 import { downloadTrack, removeDownload, listDownloads, isDownloaded, onDownloads } from './downloads.js';
@@ -8,9 +8,16 @@ import { downloadTrack, removeDownload, listDownloads, isDownloaded, onDownloads
 const $ = id => document.getElementById(id);
 let dragging = false;
 
+function applyTheme(t) {
+  document.documentElement.setAttribute('data-theme', t === 'light' ? 'light' : 'dark');
+  const m = document.querySelector('meta[name=theme-color]');
+  if (m) m.setAttribute('content', t === 'light' ? '#ffffff' : '#000000');
+}
+
 async function boot() {
   S.player = new Player();
   S.lang = prefs.get().lang || 'All';
+  applyTheme(prefs.get().theme || 'dark');
   wireChrome();
   wirePlayer();
 
@@ -85,6 +92,13 @@ function wireChrome() {
   document.querySelectorAll('#tabbar .tab').forEach(b => {
     b.onclick = () => go(b.dataset.tab);
   });
+  const onScroll = () => {
+    const tb = document.getElementById('topbar');
+    if (tb) tb.classList.toggle('compact', window.scrollY > 34);
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+  window.__setTheme = t => { prefs.set({ theme: t }); applyTheme(t); rerender(); };
   window.addEventListener('popstate', e => {
     const st = e.state;
     if (st?.view) { S.view = st.view; S.params = st.params || {}; paint(); }
@@ -140,7 +154,16 @@ function wirePlayer() {
   });
 
   p.on('state', () => { updateMini(); updateNowPlaying(); });
-  p.on('track', () => { const t = p.current; if (t) recent.push(t); updateMini(); updateNowPlaying(); paintQueue(); });
+  p.on('track', () => {
+    const t = p.current;
+    if (t) recent.push(t);
+    if (t && t.art) {
+      setBackdrop(t.art);
+      const bd = document.getElementById('npBackdrop');
+      if (bd) bd.style.backgroundImage = `url("${t.art}")`;
+    }
+    updateMini(); updateNowPlaying(); paintQueue();
+  });
   p.on('time', () => { updateTimes(); });
   p.on('queue', () => { paintQueue(); });
   p.on('buffering', on => { $('playBtn').querySelector('.spinner').hidden = !on; });
