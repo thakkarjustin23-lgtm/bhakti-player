@@ -220,8 +220,9 @@ main{flex:1;padding:0 0 8px}
 .sheet-eyebrow{font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);font-weight:600}
 
 .np-art-wrap{position:relative;flex:0 0 auto;padding:14px 26px 18px;display:flex;justify-content:center}
-#npArt{width:100%;max-width:min(76vw,340px);aspect-ratio:1/1;border-radius:10px;object-fit:cover;background:var(--bg-elev-2);box-shadow:0 26px 60px rgba(0,0,0,.5)}
-.np-meta{position:relative;padding:0 26px calc(18px + var(--safe-b));overflow-y:auto;flex:1;display:flex;flex-direction:column;justify-content:flex-start}
+#npArt{width:100%;max-width:min(82vw,360px);aspect-ratio:1/1;border-radius:10px;object-fit:cover;background:var(--bg-elev-2);box-shadow:0 26px 60px rgba(0,0,0,.5)}
+.np-meta{position:relative;padding:0 26px calc(14px + var(--safe-b));overflow-y:auto;flex:1;display:flex;flex-direction:column}
+.np-bottom{margin-top:auto;padding-top:14px}
 .np-title-row{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
 .np-titles{min-width:0}
 #npTitle{font-size:22px;font-weight:700;letter-spacing:-.02em;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
