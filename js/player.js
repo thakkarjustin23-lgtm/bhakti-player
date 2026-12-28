@@ -22,7 +22,7 @@ export class Player {
     this._restore();
   }
 
-  on(ev, fn) { this.events.addEventListener(ev, fn); return () => this.events.removeEventListener(ev, fn); }
+  on(ev, fn) { const h = e => fn(e ? e.detail : undefined); this.events.addEventListener(ev, h); return () => this.events.removeEventListener(ev, h); }
   _emit(name, detail) { this.events.dispatchEvent(new CustomEvent(name, { detail })); }
 
   get current() { return this.queue[this.index] || null; }
