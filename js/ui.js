@@ -137,7 +137,7 @@ export function trackRow(track, opts = {}) {
   const num = typeof opts.index === 'number' ? opts.index + 1 : null;
   const start = () => playList(opts.list || [track], opts.list ? opts.index : 0, opts.context);
   return h('div', { class: 'trow' + (isCur ? ' playing' : '') },
-    num !== null ? h('button', { class: 'n', text: isCur ? '♪' : String(num), onclick: start }) : null,
+    num !== null ? h('button', { class: 'n', text: String(num), onclick: start }) : null,
     track.art ? h('button', { class: 'r-art', onclick: start }, h('img', { src: track.art, alt: '', loading: 'lazy' })) : null,
     h('button', { class: 'r-txt', onclick: start },
       h('div', { class: 't' }, track.title, isDl ? h('span', { class: 'dl-badge', text: 'OFFLINE' }) : null),
